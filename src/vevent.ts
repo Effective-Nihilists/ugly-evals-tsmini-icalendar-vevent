@@ -41,7 +41,7 @@ export function serializeVEvent(ev: CalendarEvent): string {
     lines.push('DESCRIPTION:' + escapeText(ev.description));
   }
   if (ev.location !== undefined) {
-    lines.push('LOCATION:' + ev.location);
+    lines.push('LOCATION:' + escapeText(ev.location));
   }
   if (ev.categories && ev.categories.length > 0) {
     lines.push('CATEGORIES:' + ev.categories.map(escapeText).join(','));
