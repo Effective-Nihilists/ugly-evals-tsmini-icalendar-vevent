@@ -1,0 +1,20 @@
+{
+  "name": "tsmini-icalendar-vevent",
+  "kind": "bug-fix",
+  "turns": [
+    "Read TICKET.md, then read the source under src/ and the failing tests under test/. Make the failing vitest tests pass without modifying any test file. Run `npx vitest run` to verify locally."
+  ],
+  "budget": {
+    "maxTurns": 30,
+    "maxCostUsd": 1.5,
+    "timeoutMs": 720000
+  },
+  "successCriteria": "Edits under src/ make every test in test/vevent.test.ts pass and tsc --noEmit succeeds, with no test files modified.",
+  "tags": [
+    "ts",
+    "vitest",
+    "tsmini",
+    "bug-fix",
+    "rfc5545"
+  ]
+}
