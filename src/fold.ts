@@ -16,12 +16,26 @@
 export function foldLine(line: string): string {
   if (line.length <= 75) return line;
   const parts: string[] = [];
-  let i = 0;
-  parts.push(line.slice(0, 75));
-  i = 75;
-  while (i < line.length) {
-    parts.push(line.slice(i, i + 74));
-    i += 74;
+  let byteIndex = 0;
+  let charIndex = 0;
+
+  // First line: up to 75 octets (ASCII chars here, so 75 chars)
+  const firstChunk = line.slice(0, 75);
+  parts.push(firstChunk);
+  charIndex = 75;
+  byteIndex = 75;
+
+  while (charIndex < line.length) {
+    // Each continuation: 1 octet for the folding space + up to 74 octets of content
+    let octetCount = 0;
+    let endCharIndex = charIndex;
+    while (endCharIndex < line.length && octetCount < 74) {
+      octetCount++;
+      endCharIndex++;
+    }
+    parts.push(' ' + line.slice(charIndex, endCharIndex));
+    charIndex = endCharIndex;
   }
-  return parts.join('\r\n ');
+
+  return parts.join('\r\n');
 }
